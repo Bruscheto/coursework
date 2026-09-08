@@ -1,10 +1,10 @@
 # CSCI-UA 102 · Data Structures
 
-| Assignment | Topic | Run after compiling |
-| --- | --- | --- |
-| [HW 02](hw02-photo-album/) | Circular linked photo album | `java -cp build Album` |
-| [HW 04](hw04-expression-tree/) | Infix/postfix conversion and expression trees | `java -cp build Main` |
-| [HW 06](hw06-huffman/) | Huffman encoding and decoding | `java -cp build HuffmanConverter input.txt` |
+| Assignment | Language | Topic | Run after compiling |
+| --- | --- | --- | --- |
+| [HW 02](hw02-photo-album/) | Java | Circular linked photo album | `java -cp build Album` |
+| [HW 04](hw04-expression-tree/) | Java | Infix/postfix conversion and expression trees | `java -cp build Main` |
+| [HW 06](hw06-huffman/) | Java | Huffman encoding and decoding | `java -cp build HuffmanConverter input.txt` |
 
 Compile each assignment separately from its directory:
 

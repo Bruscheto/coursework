@@ -1,8 +1,8 @@
 # Data Management and Analysis
 
-| Project | Topic |
-| --- | --- |
-| [Cinema database](final-cinema/) | SQLite schema, foreign keys, ticket-capacity and scheduling triggers, reporting views · group project |
+| Project | Language | Topic |
+| --- | --- | --- |
+| [Cinema database](final-cinema/) | Python + SQL (SQLite) | SQLite schema, foreign keys, ticket-capacity and scheduling triggers, reporting views · group project |
 
 Open [cinema.ipynb](final-cinema/cinema.ipynb) in Jupyter with Python, pandas, and SQLite. Run cells in order. The final two insertion examples are intentional failures demonstrating seat-capacity and scheduling constraints.
 

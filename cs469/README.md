@@ -1,11 +1,11 @@
 # CSCI-UA 469 · Natural Language Processing
 
-| Assignment | Topic |
-| --- | --- |
-| [HW 03](hw03-hmm/) | Bigram HMM part-of-speech tagging with Viterbi decoding |
-| [HW 04](hw04-retrieval/) | TF-IDF document retrieval on Cranfield |
-| [HW 05](hw05-chunking/) | Feature-based noun-phrase chunking |
-| [Final project](final-news-classification/) | TF-IDF baselines and BERT news classification · group project |
+| Assignment | Language | Topic |
+| --- | --- | --- |
+| [HW 03](hw03-hmm/) | Python | Bigram HMM part-of-speech tagging with Viterbi decoding |
+| [HW 04](hw04-retrieval/) | Python | TF-IDF document retrieval on Cranfield |
+| [HW 05](hw05-chunking/) | Python | Feature-based noun-phrase chunking |
+| [Final project](final-news-classification/) | Python | TF-IDF baselines and BERT news classification · group project |
 
 HW 03 and HW 04 use the Python standard library. HW 05 requires NumPy and scikit-learn. Run commands from the relevant assignment directory. Course corpora and generated predictions are not included.
 
