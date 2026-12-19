@@ -1,0 +1,9 @@
+<h1>Private teams</h1>
+<form method="post" action="/teams/login">
+  <input type="hidden" name="csrf" value="{{csrf}}">
+  <label>Username <input name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_\-]+" title="Use letters, numbers, underscores or hyphens."></label>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+  <p>New accounts need a username of 3–32 letters, numbers, underscores or hyphens and a password of at least 8 characters.</p>
+  <button>Sign in</button>
+  <button formaction="/teams/register">Create account</button>
+</form>

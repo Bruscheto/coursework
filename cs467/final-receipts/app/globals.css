@@ -1,0 +1,21 @@
+/* Theme variables: https://tailwindcss.com/docs/theme */
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #276349;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-stone-900;
+  }
+
+  button, input, select, textarea, a {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+
+  button {
+    @apply cursor-pointer disabled:cursor-wait disabled:opacity-50;
+  }
+}

@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\setlist[enumerate]{itemsep=0.35em, topsep=0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\nsg}{\trianglelefteq}
+\newcommand{\exercise}[1]{\section*{Exercise #1}}
+
+\title{Algebra: Homework 8}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\exercise{1}
+
+Let $N=C_G(x)$, which is a subgroup by Homework 6, Exercise 4(b).
+By orbit-stabilizer for the conjugation action,
+\[
+|G:N|=|\{axa^{-1}:a\in G\}|=2.
+\]
+By Homework 5, Exercise 3(c), every subgroup of index $2$ is normal, so
+$N\nsg G$. Also $N\ne G$ since its index is $2$.
+
+If $x=e$, its only conjugate would be $e$, so $x\ne e$. Since $x$ commutes
+with itself, $x\in N$. Thus $N\ne\{e\}$, and $N$ is a nontrivial proper
+normal subgroup of $G$.
+
+\newpage
+\exercise{2}
+
+Since $H\nsg G$, $G$ acts on $H$ by conjugation. Each orbit has size
+$|G:C_G(h)|$, which divides $p^m$. So each orbit has size $1$ or a multiple
+of $p$.
+
+The orbit of $h\in H$ has size $1$ if and only if $ghg^{-1}=h$ for every
+$g\in G$, which means $h\in H\cap C(G)$. Counting the orbits gives
+\[
+|H|=|H\cap C(G)|+\sum_i |\mathcal O_i|,
+\]
+where the $\mathcal O_i$ are the orbits of size greater than $1$. Hence
+\[
+|H\cap C(G)|\equiv |H|\equiv0\pmod p,
+\]
+since $|H|=p^k$ and $k\ge1$. Since $e\in H\cap C(G)$, this intersection is nonempty. Its size is a
+positive multiple of $p$, so $|H\cap C(G)|\ge p>1$. Therefore
+$H\cap C(G)\ne\{e\}$.
+
+\newpage
+\exercise{3}
+
+For each fixed $a\in G$, the elements $b$ satisfying $ab=ba$ are exactly
+the elements of $C_G(a)$. Thus
+\[
+|\{(a,b)\in G\times G:ab=ba\}|=\sum_{a\in G}|C_G(a)|.
+\]
+
+Let $K_1,\ldots,K_r$ be the conjugacy classes. For every $a\in K_i$,
+orbit-stabilizer gives
+\[
+|C_G(a)|=\frac{|G|}{|K_i|}.
+\]
+So each class contributes $|K_i|\cdot |G|/|K_i|=|G|$ to the sum. Therefore
+\begin{align*}
+    \sum_{a\in G}|C_G(a)|
+    &=\sum_{i=1}^r\sum_{a\in K_i}|C_G(a)|\\
+    &=\sum_{i=1}^r |K_i|\frac{|G|}{|K_i|}\\
+    &=\sum_{i=1}^r |G|\\
+    &=r|G|.
+\end{align*}
+
+\newpage
+\exercise{4}
+
+\begin{enumerate}
+    \item[$(\Leftarrow)$] Suppose $\gcd(m,n)=1$. In $\Z_m\times\Z_n$,
+    \[
+    k([1]_m,[1]_n)=([0]_m,[0]_n)
+    \quad\Longleftrightarrow\quad m\mid k\text{ and }n\mid k
+    \quad\Longleftrightarrow\quad mn\mid k.
+    \]
+    So $([1]_m,[1]_n)$ has order $mn$. Since the product has $mn$ elements,
+    it is cyclic, and $\Z_m\times\Z_n\cong\Z_{mn}$.
+
+    \item[$(\Rightarrow)$] Suppose $\Z_m\times\Z_n\cong\Z_{mn}$, and let
+    $d=\gcd(m,n)$. Set $l=mn/d$. Since $l=m(n/d)=n(m/d)$,
+    it is a multiple of both $m$ and $n$.
+    For every $([a]_m,[b]_n)$,
+    \[
+    l([a]_m,[b]_n)=([0]_m,[0]_n).
+    \]
+    So every element has order at most $l$. Since the product is isomorphic
+    to $\Z_{mn}$, it has an element of order $mn$. Thus
+    \[
+    mn\le l=\frac{mn}{d},
+    \]
+    which forces $d=1$.
+\end{enumerate}
+
+\newpage
+\exercise{5}
+
+Let $\phi\in\operatorname{Hom}(G,G)$ and $x\in P$. By Lagrange,
+$x^{p^m}=e$, so
+\[
+\phi(x)^{p^m}=\phi(x^{p^m})=e.
+\]
+Since $P\nsg G$, the quotient $G/P$ is a group of order $n$. Hence the
+order of $\phi(x)P$ divides $n$. Also
+\[
+(\phi(x)P)^{p^m}=P,
+\]
+so its order divides $p^m$. Since $\gcd(p^m,n)=1$, $\phi(x)P$ has order
+$1$. Thus $\phi(x)P=P$, which means $\phi(x)\in P$.
+
+This holds for every $x\in P$, so $\phi(P)\subseteq P$.
+
+\newpage
+\exercise{6}
+
+Let $n_p,n_q$ be the numbers of Sylow $p$- and $q$-subgroups. By Sylow,
+\[
+n_q\mid p,\qquad n_q\equiv1\pmod q.
+\]
+So $n_q$ is $1$ or $p$. Since $1<p<q$, $p$ is not $1$ modulo $q$,
+so $n_q=1$. Also
+\[
+n_p\mid q,\qquad n_p\equiv1\pmod p.
+\]
+So $n_p$ is $1$ or $q$. If $n_p=q$, then $p\mid q-1$, contrary to the
+assumption. Thus $n_p=1$ as well.
+
+Let $P,Q$ be these unique Sylow subgroups. Then $P,Q\nsg G$, with
+$|P|=p$ and $|Q|=q$. By Lagrange, $|P\cap Q|$ divides both $p$ and $q$,
+so $P\cap Q=\{e\}$.
+
+For $a\in P$, $b\in Q$, normality gives
+\[
+aba^{-1}b^{-1}=a(ba^{-1}b^{-1})\in P,
+\qquad
+aba^{-1}b^{-1}=(aba^{-1})b^{-1}\in Q.
+\]
+Thus $aba^{-1}b^{-1}=e$, so $ab=ba$.
+
+Choose $a\in P\setminus\{e\}$ and $b\in Q\setminus\{e\}$. Since $P$ and
+$Q$ have prime orders, $o(a)=p$ and $o(b)=q$. Since $ab=ba$,
+\[
+(ab)^{pq}=a^{pq}b^{pq}=e.
+\]
+If $(ab)^k=e$ for some $k>0$, then
+\[
+a^k=b^{-k}\in P\cap Q=\{e\}.
+\]
+Thus $p\mid k$ and $q\mid k$, so $pq\mid k$. Hence $o(ab)=pq=|G|$,
+and $G=\langle ab\rangle$ is cyclic.
+
+\end{document}

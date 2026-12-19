@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private teams · Receipts</title>
+  <style>
+    * { box-sizing: border-box }
+    body { max-width: 42rem; margin: 0 auto; padding: 1.5rem; font: 1rem/1.5 Arial, sans-serif; color: #24231f }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid #d6d3d1; padding-bottom: .8rem }
+    h1, h2, h3 { line-height: 1.2 }
+    section { margin: 2rem 0 }
+    label { display: block; margin: .6rem 0 }
+    input, textarea, select { display: block; width: 100%; max-width: 28rem; margin: .25rem 0; padding: .5rem; border: 1px solid #999; border-radius: .25rem; font: inherit }
+    button { border: 0; border-radius: .25rem; padding: .5rem .8rem; background: #276349; color: white; font: inherit; cursor: pointer }
+    a { color: #276349 } li { margin: .4rem 0; overflow-wrap: anywhere }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="/">Public demo</a><a href="/teams">Private teams</a>
+    {{#if username}}
+      <span>{{username}}</span>
+      <form action="/teams/logout" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><button>Sign out</button></form>
+    {{/if}}
+  </nav>
+  <main>{{{body}}}</main>
+</body>
+</html>

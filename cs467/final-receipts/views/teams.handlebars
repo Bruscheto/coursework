@@ -1,0 +1,22 @@
+<h1>Your teams</h1>
+{{#if teams}}
+  <ul>{{#each teams}}<li><a href="/teams/{{_id}}">{{name}}</a></li>{{/each}}</ul>
+{{else}}
+  <p>Create a team or enter a teammate’s invite code to join one.</p>
+{{/if}}
+<section>
+  <h2>Create a team</h2>
+  <form action="/teams/create" method="post">
+    <input type="hidden" name="csrf" value="{{csrf}}">
+    <label>Team name <input name="name" required maxlength="100"></label>
+    <button>Create team</button>
+  </form>
+</section>
+<section>
+  <h2>Join a team</h2>
+  <form action="/teams/join" method="post">
+    <input type="hidden" name="csrf" value="{{csrf}}">
+    <label>Invite code <input name="inviteCode" required maxlength="24"></label>
+    <button>Join team</button>
+  </form>
+</section>

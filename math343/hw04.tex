@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\setlist[enumerate]{itemsep=0.35em, topsep=0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\exercise}[1]{\section*{Exercise #1}}
+
+\title{Algebra: Homework 4}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\exercise{1}
+
+\begin{enumerate}
+    \item[(a)] Elements of $\langle A\rangle$ are products of elements of $A$ and their inverses.
+    Since $\phi$ is a homomorphism,
+    \begin{align}
+        \phi(a_1^{\varepsilon_1}\cdots a_r^{\varepsilon_r})
+        &=\phi(a_1)^{\varepsilon_1}\cdots\phi(a_r)^{\varepsilon_r}
+    \end{align}
+    where $a_i\in A$ and $\varepsilon_i\in\{1,-1\}$.
+
+    So every such product maps into $\langle\phi(A)\rangle$, and every product in
+    $\langle\phi(A)\rangle$ can be written this way. Thus
+    \[
+    \phi(\langle A\rangle)=\langle\phi(A)\rangle.
+    \]
+
+    \item[(b)] Since $\phi(e)=\psi(e)=e$, $e\in E$. Let $x,y\in E$. Then
+    \begin{align}
+        \phi(xy^{-1})&=\phi(x)\phi(y)^{-1}\\
+        &=\psi(x)\psi(y)^{-1}\\
+        &=\psi(xy^{-1}).
+    \end{align}
+    So $xy^{-1}\in E$, and $E\le G$ by the subgroup test.
+\end{enumerate}
+
+\newpage
+\exercise{2}
+
+\begin{enumerate}
+    \item[(a)] The left cosets are
+    \begin{align}
+        H&=\{e,a^2,a^4,a^6,a^8\}\\
+        aH&=\{a,a^3,a^5,a^7,a^9\}.
+    \end{align}
+    Any even power gives $H$ and any odd power gives $aH$, so these are all the left cosets.
+
+    \item[(b)] $H=\{\mathrm{id},(23)\}$. Using right-to-left composition,
+    \begin{align}
+        H&=\{\mathrm{id},(23)\}\\
+        (12)H&=\{(12),(123)\}\\
+        (13)H&=\{(13),(132)\}.
+    \end{align}
+    These contain all six permutations, so there are no other left cosets.
+\end{enumerate}
+
+\newpage
+\exercise{3}
+
+Let $[G:H]=t<\infty$ and choose left coset representatives $a_1,\ldots,a_t$.
+For any $a\in G$, write $a=a_i h$ for some $i$ and $h\in H$. Then
+\begin{align}
+    aHa^{-1}&=a_i hHh^{-1}a_i^{-1}\\
+    &=a_iHa_i^{-1}
+\end{align}
+since $hHh^{-1}=H$ for $h\in H$.
+
+So every conjugate is one of
+\[
+a_1Ha_1^{-1},\ldots,a_tHa_t^{-1}.
+\]
+There are at most $t$ of them, so the set is finite.
+
+\newpage
+\exercise{4}
+
+Let $G=\langle a\rangle$ and $H\le G$. If $H=\{e\}$, then $H=\langle e\rangle$ is cyclic.
+
+Otherwise $H$ contains a positive power of $a$ (take inverses if needed).
+Let $d$ be the smallest positive integer such that $a^d\in H$.
+
+For any $a^m\in H$, write
+\[
+m=qd+r,\qquad 0\le r<d.
+\]
+Then
+\begin{align}
+    a^r&=a^{m-qd}\\
+    &=a^m(a^d)^{-q}\in H.
+\end{align}
+If $r>0$, this contradicts the choice of $d$. So $r=0$ and
+\[
+a^m=(a^d)^q.
+\]
+Thus $H\subseteq\langle a^d\rangle$. Since $a^d\in H$, all its powers are in $H$, so
+\[
+H=\langle a^d\rangle.
+\]
+Therefore $H$ is cyclic.
+
+\newpage
+\exercise{5}
+
+\begin{enumerate}
+    \item[(a)] We have
+    \[
+    \Z_8^\times=\{[1],[3],[5],[7]\}.
+    \]
+    Also
+    \[
+    [1]^2=[1],\quad [3]^2=[9]=[1],\quad
+    [5]^2=[25]=[1],\quad [7]^2=[49]=[1].
+    \]
+    Every element has order at most $2$, but the group has $4$ elements.
+    So $\Z_8^\times$ is not cyclic.
+
+    \item[(b)] We have
+    \[
+    \Z_9^\times=\{[1],[2],[4],[5],[7],[8]\}.
+    \]
+    The powers of $[2]$ are
+    \begin{align}
+        [2]^1&=[2], & [2]^2&=[4], & [2]^3&=[8],\\
+        [2]^4&=[7], & [2]^5&=[5], & [2]^6&=[1].
+    \end{align}
+    These are all the elements, so $\Z_9^\times=\langle[2]\rangle$ is cyclic.
+\end{enumerate}
+
+\newpage
+\exercise{6}
+
+\begin{enumerate}
+    \item[(a)] Let $d=\gcd(n,m)$, $n=dn'$ and $m=dm'$. Then $\gcd(n',m')=1$.
+    For $k>0$,
+    \begin{align}
+        k[m]=[0]
+        &\quad\Longleftrightarrow\quad n\mid km\\
+        &\quad\Longleftrightarrow\quad n'\mid km'\\
+        &\quad\Longleftrightarrow\quad n'\mid k
+    \end{align}
+    since $n'$ and $m'$ are coprime. The smallest such $k$ is $n'=n/d$, so
+    \[
+    o([m])=\frac{n}{\gcd(n,m)}.
+    \]
+
+    \item[(b)] $[m]$ generates $\Z_n$ if and only if $o([m])=n$. By (a),
+    \[
+    o([m])=n\quad\Longleftrightarrow\quad\gcd(n,m)=1.
+    \]
+    So all the generators are
+    \[
+    \{[m]:0\le m<n,\ \gcd(n,m)=1\}.
+    \]
+\end{enumerate}
+
+\end{document}

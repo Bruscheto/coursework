@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\setlist[enumerate]{itemsep=0.35em, topsep=0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\newcommand{\nsg}{\trianglelefteq}
+\newcommand{\exercise}[1]{\section*{Exercise #1}}
+
+\title{Algebra: Homework 7}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\exercise{1}
+
+\begin{enumerate}
+    \item[(a)] Every $hk\in HK$ lies in $hK$, and every $hK\subseteq HK$. So
+    \[
+    HK=\bigcup_{h\in H}hK.
+    \]
+    Two left cosets of $K$ are equal or disjoint. So $S$ is a partition of $HK$.
+
+    \item[(b)] For $h\in H$ and $h'K\in S$, $h\cdot(h'K)=(hh')K\in S$. Also
+    \[
+    e\cdot(h'K)=h'K,\qquad
+    h_1\cdot(h_2\cdot h'K)=h_1h_2h'K=(h_1h_2)\cdot(h'K).
+    \]
+    So this is a group action.
+
+    \item[(c)] Every $hK\in S$ equals $h\cdot K$, so $S$ is one orbit. The stabilizer of $K$ is
+    \[
+    \{h\in H:hK=K\}=H\cap K.
+    \]
+    By orbit-stabilizer, $|S|=|H:H\cap K|$. By (a), $HK$ is a disjoint union of
+    $|S|$ cosets, each of size $|K|$. So
+    \[
+    |HK|=|K|\,|H:H\cap K|.
+    \]
+\end{enumerate}
+
+\newpage
+\exercise{2}
+
+\begin{enumerate}
+    \item[(a)] $N_G(H)\le G$ by Homework 3, Exercise 3(c). For $h\in H$, $hH=Hh$, so
+    $H\le N_G(H)$. For $a\in N_G(H)$, $aH=Ha$, so $H\nsg N_G(H)$.
+
+    If $H\nsg K\le G$, then $kH=Hk$ for all $k\in K$, so $K\le N_G(H)$.
+    So $N_G(H)$ is the largest such subgroup.
+
+    \item[(b)] For $a\in N_G(H)$, let $\varphi_a(h)=aha^{-1}$. Since $aHa^{-1}=H$,
+    $\varphi_a$ maps $H$ to $H$. It is a homomorphism, and its inverse is
+    $\varphi_{a^{-1}}$. So $\varphi_a\in\operatorname{Aut}(H)$.
+
+    Let $\Phi:N_G(H)\to\operatorname{Aut}(H)$, $\Phi(a)=\varphi_a$. Then
+    \[
+    \varphi_{ab}(h)=abhb^{-1}a^{-1}=\varphi_a(\varphi_b(h)),
+    \]
+    so $\Phi$ is a homomorphism. Also
+    \[
+    \ker\Phi=\{a\in N_G(H):ah=ha\text{ for all }h\in H\}=C_G(H),
+    \]
+    because $C_G(H)\subseteq N_G(H)$. So $C_G(H)\nsg N_G(H)$, and by the first
+    isomorphism theorem,
+    \[
+    N_G(H)/C_G(H)\cong\Phi(N_G(H))\le\operatorname{Aut}(H).
+    \]
+\end{enumerate}
+
+\newpage
+\exercise{3}
+
+Since $N\nsg G$, $G$ acts on $N$ by $g\cdot x=gxg^{-1}$.
+
+Each orbit has size $|G:G_x|$, which divides $p^n$. So each orbit has size $1$ or
+a multiple of $p$.
+
+The orbit of $e$ is $\{e\}$, so the other orbits have total size $p-1<p$. Hence
+every orbit has size $1$: $gxg^{-1}=x$ for all $g\in G$, $x\in N$.
+So $N\subseteq C(G)$.
+
+\newpage
+\exercise{4}
+
+\begin{enumerate}
+    \item[(a)] $1\mapsto6\mapsto2\mapsto5\mapsto1$ and $3\mapsto4\mapsto3$, so
+    \[
+    \begin{pmatrix}1&2&3&4&5&6\\6&5&4&3&1&2\end{pmatrix}=(1,6,2,5)(3,4).
+    \]
+    This is $3+1=4$ transpositions, so it is even. Its order is $\operatorname{lcm}(4,2)=4$.
+
+    \item[(b)] Composing from right to left,
+    \[
+    (1,5)(1,6,7,9)(4,5)(1,2,4)=(1,2)(4,6,7,9,5).
+    \]
+    This is $1+4=5$ transpositions, so it is odd. Its order is $\operatorname{lcm}(2,5)=10$.
+\end{enumerate}
+
+\newpage
+\exercise{5}
+
+$\langle\{(1,2),(1,2,\cdots,n)\}\rangle=S_n$.
+
+Let $\sigma=(1,2,\cdots,n)$ and $H=\langle\{(1,2),\sigma\}\rangle$. Use
+\[
+\tau(a_1,\cdots,a_k)\tau^{-1}=(\tau(a_1),\cdots,\tau(a_k)).
+\]
+\begin{enumerate}
+    \item $\sigma^k(1,2)\sigma^{-k}=(k+1,k+2)$, so $(i,i+1)\in H$ for $1\le i\le n-1$.
+    \item $(1,j+1)=(j,j+1)(1,j)(j,j+1)$, so by induction $(1,j)\in H$ for all $j$.
+    \item $(i,j)=(1,i)(1,j)(1,i)$, so every transposition is in $H$.
+\end{enumerate}
+Every permutation is a product of transpositions, so $H=S_n$.
+
+\newpage
+\exercise{6}
+
+By the formula in Exercise 5, two permutations are conjugate in $S_n$ if and only if
+they have the same cycle type. So the conjugacy classes of $S_5$ are the cycle types:
+\begin{enumerate}
+    \item $e$: $1$ element.
+    \item $(1,2)$: $\binom52=10$ elements.
+    \item $(1,2,3)$: $\binom53\cdot2=20$ elements.
+    \item $(1,2,3,4)$: $\binom54\cdot3!=30$ elements.
+    \item $(1,2,3,4,5)$: $4!=24$ elements.
+    \item $(1,2)(3,4)$: $\frac12\binom52\binom32=15$ elements.
+    \item $(1,2,3)(4,5)$: $\binom53\cdot2=20$ elements.
+\end{enumerate}
+So $S_5$ has $7$ conjugacy classes. Check: $1+10+20+30+24+15+20=120$.
+
+\end{document}

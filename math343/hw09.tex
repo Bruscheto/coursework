@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\setlist[enumerate]{itemsep=0.35em, topsep=0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\nsg}{\trianglelefteq}
+\newcommand{\exercise}[1]{\section*{Exercise #1}}
+
+\title{Algebra: Homework 9}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\exercise{1}
+
+Since $225=3^2\cdot5^2$, a Sylow-$3$ subgroup has order $9$ and a
+Sylow-$5$ subgroup has order $25$. Let their numbers be $n_3,n_5$.
+By Sylow,
+\[
+n_3\mid25,\qquad n_3\equiv1\pmod3.
+\]
+The divisors of $25$ are $1,5,25$, so $n_3=1$ or $25$.
+Similarly,
+\[
+n_5\mid9,\qquad n_5\equiv1\pmod5.
+\]
+Among $1,3,9$, only $1$ satisfies the congruence, so $n_5=1$.
+
+Thus the Sylow-$5$ subgroup is unique and normal. The Sylow-$3$ subgroups
+are all conjugate; if there is only one, it is normal, and if there are
+$25$, none is normal.
+
+By the result on groups of prime-square order, both types of Sylow
+subgroup are abelian. Each Sylow-$3$ subgroup is isomorphic to
+\[
+\Z_9\quad\text{or}\quad\Z_3\times\Z_3,
+\]
+and the Sylow-$5$ subgroup is isomorphic to
+\[
+\Z_{25}\quad\text{or}\quad\Z_5\times\Z_5.
+\]
+Thus they need not be cyclic.
+
+\newpage
+\exercise{2}
+
+Since $56=2^3\cdot7$, Sylow gives
+\[
+n_7\mid8,\qquad n_7\equiv1\pmod7,
+\]
+so $n_7=1$ or $8$. If $n_7=1$, the Sylow-$7$ subgroup is normal.
+
+Suppose $n_7=8$. Two distinct subgroups of order $7$ intersect only in
+$e$, since any nonidentity element generates a group of order $7$.
+So these subgroups contain
+\[
+8(7-1)=48
+\]
+distinct elements of order $7$.
+
+This leaves $56-48=8$ elements, including $e$. Every Sylow-$2$ subgroup
+has order $8$, and none of its elements has order $7$, by Lagrange.
+So every Sylow-$2$ subgroup must consist of exactly these remaining
+$8$ elements. Hence it is unique and normal.
+
+In either case $G$ has a normal subgroup of order $7$ or $8$. This is
+nontrivial and proper, so $G$ is not simple.
+
+\newpage
+\exercise{3}
+
+By Sylow,
+\[
+n_p\mid q,\qquad n_p\equiv1\pmod p.
+\]
+If $p>q$, then $n_p$ is $1$ or $q$, and $1<q<p$ rules out $q$.
+So $n_p=1$ and the Sylow-$p$ subgroup is normal.
+
+Now suppose $p<q$. We have
+\[
+n_q\mid p^2,\qquad n_q\equiv1\pmod q.
+\]
+Thus $n_q$ is $1,p$, or $p^2$. Since $1<p<q$, it cannot be $p$.
+If $n_q=1$, the Sylow-$q$ subgroup is normal.
+
+Otherwise $n_q=p^2$. As in Exercise 2, the subgroups of order $q$
+intersect pairwise only in $e$, so together they account for
+$p^2(q-1)$ elements of order $q$. Every Sylow-$p$ subgroup lies among
+the remaining $p^2q-p^2(q-1)=p^2$ elements. Since each has order $p^2$,
+it equals this entire set. Hence the Sylow-$p$ subgroup is unique and normal.
+
+\newpage
+\exercise{4}
+
+Since $231=3\cdot7\cdot11$, Sylow gives
+\[
+n_{11}\mid21,\qquad n_{11}\equiv1\pmod{11}.
+\]
+Of the divisors $1,3,7,21$, only $1$ is $1$ modulo $11$.
+So the Sylow-$11$ subgroup $P$ is unique and normal.
+
+Since $|P|=11$, write $P=\langle a\rangle$. An automorphism is determined
+by the image of $a$. The possible images are $a,a^2,\ldots,a^{10}$,
+and each choice gives an automorphism. Thus $|\operatorname{Aut}(P)|=10$.
+
+Since $P\nsg G$, conjugation gives a homomorphism
+\[
+\Phi:G\to\operatorname{Aut}(P),\qquad
+\Phi(g)(x)=gxg^{-1},
+\]
+as in Homework 7, Exercise 2(b). By Lagrange and the first isomorphism
+theorem,
+\[
+|\Phi(G)|\mid10,\qquad |\Phi(G)|=|G:\ker\Phi|\mid231.
+\]
+Since $\gcd(10,231)=1$, $|\Phi(G)|=1$. So $\Phi(g)=\mathrm{id}_P$
+for every $g\in G$, which means
+\[
+gxg^{-1}=x\qquad\text{for all }g\in G,\ x\in P.
+\]
+So $P\subseteq C(G)$.
+
+\newpage
+\exercise{5}
+
+Let $N=N_G(P)$. By the definition of the normalizer, $P\nsg N$.
+If $|P|=p^m$, then $p^m\mid |N|$ since $P\le N$. Also $|N|\mid |G|$,
+so no larger power of $p$ divides $|N|$. Thus $P$ is a Sylow-$p$ subgroup of $N$.
+Since it is normal, it is the unique Sylow-$p$ subgroup of $N$.
+
+Let $g\in N_G(N)$. Then $gNg^{-1}=N$, so
+\[
+gPg^{-1}\le N.
+\]
+Since $|gPg^{-1}|=|P|$, $gPg^{-1}$ is also a Sylow-$p$ subgroup
+of $N$. By uniqueness, $gPg^{-1}=P$. Thus $g\in N_G(P)=N$, which gives
+\[
+N_G(N)\subseteq N.
+\]
+Every subgroup normalizes itself, so $N\subseteq N_G(N)$. Therefore
+\[
+N_G(N_G(P))=N_G(P).
+\]
+
+\newpage
+\exercise{6}
+
+\begin{enumerate}
+    \item[(a)] By Sylow,
+    \[
+    n_3\mid10,\quad n_3\equiv1\pmod3,
+    \qquad
+    n_5\mid6,\quad n_5\equiv1\pmod5.
+    \]
+    So $n_3=1$ or $10$, and $n_5=1$ or $6$.
+
+    If neither type is normal, then $n_3=10$ and $n_5=6$. Distinct
+    subgroups of the same prime order intersect only in $e$, so there
+    would be $10(3-1)=20$ elements of order $3$ and $6(5-1)=24$ elements
+    of order $5$. These sets are disjoint, giving $44>30$ elements.
+    This is impossible. Thus a Sylow-$3$ or a Sylow-$5$ subgroup is normal.
+
+    \item[(b)] Let $P$ be a Sylow-$3$ subgroup and $Q$ a Sylow-$5$ subgroup.
+    By (a), one of these types has a normal Sylow subgroup, which is then
+    unique. So at least one of $P,Q$ is normal. Hence $PQ=QP$, and
+    $H=PQ$ is a subgroup of $G$.
+    Also $P\cap Q=\{e\}$ by Lagrange, so
+    \[
+    |H|=\frac{|P|\,|Q|}{|P\cap Q|}=15.
+    \]
+    Thus $|G:H|=2$, and $H\nsg G$ by Homework 5, Exercise 3(c).
+
+    Since $3<5$ and $3\nmid5-1$, Homework 8, Exercise 6 shows that
+    $H$ is cyclic. By Homework 6, Exercise 2, every subgroup of a cyclic
+    normal subgroup is normal in $G$. Since $P,Q\le H$, both $P$ and
+    $Q$ are normal in $G$.
+
+    A normal Sylow subgroup is unique. So every Sylow-$3$ subgroup and
+    every Sylow-$5$ subgroup is normal in $G$.
+\end{enumerate}
+
+\end{document}

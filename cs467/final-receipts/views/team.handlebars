@@ -1,0 +1,48 @@
+<h1>{{team.name}}</h1>
+<p>Invite code: <code>{{team.inviteCode}}</code></p>
+<section>
+  <h2>Tasks</h2>
+  {{#if tasks}}
+    <ul>
+      {{#each tasks}}<li>{{title}}</li>{{/each}}
+    </ul>
+  {{/if}}
+  <form method="post" action="/teams/{{team._id}}/tasks">
+    <input type="hidden" name="csrf" value="{{csrf}}">
+    <label>Task title <input name="title" required maxlength="120"></label>
+    <button>Add task</button>
+  </form>
+</section>
+{{#if tasks}}
+<section>
+  <h2>Log a contribution</h2>
+  <form method="post" action="/teams/{{team._id}}/contributions">
+    <input type="hidden" name="csrf" value="{{csrf}}">
+    <label>Task
+      <select name="taskId">
+        {{#each tasks}}
+          <option value="{{_id}}">{{title}}</option>
+        {{/each}}
+      </select>
+    </label>
+    <label>What did you do? <textarea name="summary" required maxlength="500" rows="3"></textarea></label>
+    <label>Proof link (http or https) <input name="proofUrl" type="url" required maxlength="2000"></label>
+    <button>Save contribution</button>
+  </form>
+</section>
+{{/if}}
+<section id="report">
+  <h2>Member report</h2>
+  {{#each report}}
+    <h3>{{username}} ({{entries.length}})</h3>
+    {{#if entries}}
+      <ul>
+        {{#each entries}}
+          <li>{{summary}} · <a href="{{proofUrl}}">View proof</a></li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p>No contributions yet.</p>
+    {{/if}}
+  {{/each}}
+</section>

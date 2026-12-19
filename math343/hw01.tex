@@ -1,0 +1,401 @@
+\documentclass{article}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\lm}{\mathcal{L}}
+\newcommand{\ds}{\mathop{\bigoplus}}
+\newcommand{\limin}{\lim_{n\rightarrow\infty}}
+\newcommand{\limze}{\lim_{n\rightarrow0}}
+\newcommand{\sumin}{\sum_{n=1}^\infty}
+\newcommand{\limxc}{\lim_{x \rightarrow c}}
+\newcommand{\Ra}{\Rightarrow}
+\newcommand{\La}{\Leftarrow}
+\newcommand{\Lra}{\Leftrightarrow}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Algebra: Homework 1}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+\section*{Exercise I}
+
+\begin{enumerate}
+
+    \item If either set is infinite:
+
+    Assume $X$ is infinite without loss of generality
+
+    \begin{align}
+        |X| &= \infty \\
+        |X \cup Y| &= \infty
+    \end{align}
+
+    Therefore
+    \begin{align}
+        |X| + |Y| = \infty = |X \cap Y| + |X \cup Y|
+    \end{align}
+
+    \item If both $X$ and $Y$ are finite we know a set can be partitioned into disjoint sets
+
+    \begin{align}
+        X &= (X \setminus Y) \cup (X \cap Y) \\
+        Y &= (Y \setminus X) \cup (X \cap Y)
+    \end{align}
+
+    Similarly
+    \begin{align}
+        X \cup Y = (X \setminus Y) \cup (X \cap Y) \cup (Y \setminus X)
+    \end{align}
+
+    Substitute them into the equation
+
+    \begin{align}
+        LHS &= |X \setminus Y| + |X \cap Y| + |Y \setminus X| + |X \cap Y| \\
+        &= |X \setminus Y| + |Y \setminus X| + 2|X \cap Y|
+    \end{align}
+
+    and
+    \begin{align}
+        RHS &= |X \cap Y| + |X \setminus Y| + |X \cap Y| + |Y \setminus X| \\
+        &= |X \setminus Y| + |Y \setminus X| + 2|X \cap Y|
+    \end{align}
+
+    Since LHS is equal to RHS the statement is true.
+
+\end{enumerate}
+
+\newpage
+
+\section*{Exercise II}
+
+\begin{enumerate}
+
+    \item $\Rightarrow$ If $T : X \rightarrow Y$ is a linear isomorphism then there exists $S: Y \rightarrow X$ s.t.
+    \begin{align}
+        S \circ T = id_X \\
+        T \circ S = id_Y
+    \end{align}
+
+    \begin{enumerate}
+
+        \item Injectivity: Assume $T(a) = T(b)$ where $a,b \in X$
+
+        \begin{align}
+            T(a) &= T(b)\\
+            S(T(a)) &= S(T(b)) \\
+            a &= b
+        \end{align}
+
+        Thus $T$ is injective
+
+        \item Surjectivity: Take any $y \in Y$ and choose $x = S(y)$
+
+        \begin{align}
+            T(x) &= T(S(y)) \\
+            &= y
+        \end{align}
+
+        Thus $T$ is surjective
+
+    \end{enumerate}
+
+    \item $\Leftarrow$ If $T$ is a bijective linear map there exists an inverse map
+    \begin{align}
+        S=T^{-1}:Y\rightarrow X
+    \end{align}
+
+    Hence
+    \begin{align}
+        S \circ T &= id_X \\
+        T \circ S &= id_Y
+    \end{align}
+
+    Then we show $S$ is linear
+
+    Let
+    \begin{align}
+        x_1 &= S(y_1)\\
+        x_2 &= S(y_2) \\
+        a,b &\in \R
+    \end{align}
+
+    Since $T$ is linear
+    \begin{align}
+        T(ax_1 + bx_2) &= aT(x_1) + bT(x_2) \\
+        &= ay_1 + by_2
+    \end{align}
+
+    Apply $S$ on both sides
+    \begin{align}
+        S(T(ax_1 + bx_2)) &= S(ay_1 + by_2)\\
+        ax_1 + bx_2 &= S(ay_1 + by_2)\\
+        aS(y_1) + bS(y_2) &= S(ay_1 + by_2)
+    \end{align}
+
+    Thus $S$ is linear and $T$ is a linear isomorphism
+
+\end{enumerate}
+
+\newpage
+
+
+\section*{Exercise III}
+\begin{enumerate}
+    \item
+    \begin{enumerate}
+        \item Reflexive:
+        \begin{align}
+            |x-x| = 0 \leq 3 \Ra x \sim x
+        \end{align}
+
+        \item Symmetric: If $x \sim y$:
+        \begin{align}
+            |x-y| \leq 3 \Ra |y-x| \leq 3 \Ra y \sim x
+        \end{align}
+
+        \item Transitive: Let
+        \begin{align}
+            a=0,\quad b=3,\quad c=6
+        \end{align}
+        Then
+        \begin{align}
+            |a-b|=3 \Ra a\sim b\\
+            |b-c|=3 \Ra b\sim c
+        \end{align}
+        But
+        \begin{align}
+            |a-c|=6>3 \Ra a\not\sim c
+        \end{align}
+        So it is not transitive and not an equivalence relation.
+    \end{enumerate}
+
+    \item
+    \begin{enumerate}
+        \item Reflexive:
+        \begin{align}
+            A\triangle A=\emptyset
+        \end{align}
+        $\emptyset$ is finite so $A\sim A$.
+
+        \item Symmetric:
+        \begin{align}
+            A\triangle B=B\triangle A
+        \end{align}
+        So
+        \begin{align}
+            A\sim B \Ra B\sim A
+        \end{align}
+
+        \item Transitive: If $A\sim B$ and $B\sim C$ then
+        \begin{align}
+            A\triangle B,\quad B\triangle C
+        \end{align}
+        are finite.
+
+        Also
+        \begin{align}
+            A\triangle C\subseteq (A\triangle B)\cup(B\triangle C)
+        \end{align}
+        The union is finite so $A\triangle C$ is finite
+        \begin{align}
+            \Ra A\sim C
+        \end{align}
+
+        So it is an equivalence relation.
+    \end{enumerate}
+\end{enumerate}
+
+\newpage
+
+
+\section*{Exercise IV}
+\begin{enumerate}
+    \item
+    \begin{enumerate}
+        \item Reflexive: For any $x \in X$ since every $R_\alpha$ is reflexive
+        \begin{align}
+            x \sim_{R_\alpha} x
+        \end{align}
+        for every $\alpha$ so
+        \begin{align}
+            x \sim_R x
+        \end{align}
+
+        \item Symmetry: If $x \sim_R y$ then
+        \begin{align}
+            x \sim_{R_\alpha} y
+        \end{align}
+        for every $\alpha$ since every $R_\alpha$ is symmetric
+        \begin{align}
+            y \sim_{R_\alpha} x
+        \end{align}
+        for every $\alpha$ so
+        \begin{align}
+            y \sim_R x
+        \end{align}
+
+        \item Transitive: If $x \sim_R y$ and $y \sim_R z$ then
+        \begin{align}
+            x \sim_{R_\alpha} y \quad \text{and} \quad y \sim_{R_\alpha} z
+        \end{align}
+        for every $\alpha$ since every $R_\alpha$ is transitive
+        \begin{align}
+            x \sim_{R_\alpha} z
+        \end{align}
+        for every $\alpha$ so
+        \begin{align}
+            x \sim_R z
+        \end{align}
+
+        So $R$ is an equivalence relation.
+    \end{enumerate}
+
+    \item Let
+    \begin{align}
+        R = \bigcap \{T : T \text{ is an equivalence relation and } S \subseteq T\}
+    \end{align}
+
+    By part (a) $R$ is an equivalence relation.
+
+    Since every $T$ contains $S$,
+    \begin{align}
+        S \subseteq R
+    \end{align}
+
+    If $T$ is any equivalence relation with $S \subseteq T$ then $R$ is the intersection of all such relations so:
+    \begin{align}
+        R \subseteq T
+    \end{align}
+
+    Thus $R$ is the smallest equivalence relation containing $S$.
+
+    If $R'$ is another smallest equivalence relation containing $S$ then
+    \begin{align}
+        R \subseteq R' \quad \text{and} \quad R' \subseteq R
+    \end{align}
+    so
+    \begin{align}
+        R = R'
+    \end{align}
+
+    Thus $R$ is unique.
+\end{enumerate}
+
+\newpage
+
+
+
+\section*{Exercise V}
+\begin{enumerate}
+    \item Since
+    \begin{align}
+        a=kb+r
+    \end{align}
+    If $d\mid a$ and $d\mid b$ then
+    \begin{align}
+        d\mid (a-kb)=r
+    \end{align}
+    so every common divisor of $a,b$ is also a common divisor of $r,b$.
+
+    If $d\mid r$ and $d\mid b$ then
+    \begin{align}
+        d\mid (kb+r)=a
+    \end{align}
+    so every common divisor of $r,b$ is also a common divisor of $a,b$
+
+    Thus
+    \begin{align}
+        (a,b)=(r,b)
+    \end{align}
+
+    \item
+    \begin{align}
+        1128 &= 34(33)+6\\
+        33 &= 5(6)+3\\
+        6 &= 2(3)+0
+    \end{align}
+    Thus
+    \begin{align}
+        (1128,33)=3
+    \end{align}
+
+    \item
+    \begin{align}
+        6540 &= 5(1206)+510\\
+        1206 &= 2(510)+186\\
+        510 &= 2(186)+138\\
+        186 &= 1(138)+48\\
+        138 &= 2(48)+42\\
+        48 &= 1(42)+6\\
+        42 &= 7(6)+0
+    \end{align}
+    Thus
+    \begin{align}
+        (6540,1206)=6
+    \end{align}
+\end{enumerate}
+
+\newpage
+
+
+\section*{Exercise VI}
+
+Since $(m,n)=1$ there exist $k,l\in\mathbb Z$ such that
+\begin{align}
+    km+ln=1
+\end{align}
+
+Modulo $m$
+\begin{align}
+    km+ln&\equiv1\pmod m\\
+    ln&\equiv1\pmod m
+\end{align}
+
+Modulo $n$
+\begin{align}
+    km+ln&\equiv1\pmod n\\
+    km&\equiv1\pmod n
+\end{align}
+
+Let
+\begin{align}
+    x=bkm+aln
+\end{align}
+
+Then modulo $m$
+\begin{align}
+    x&=bkm+aln\\
+    &\equiv 0+a\\
+    &\equiv a\pmod m
+\end{align}
+
+and modulo $n$
+\begin{align}
+    x&=bkm+aln\\
+    &\equiv b+0\\
+    &\equiv b\pmod n
+\end{align}
+
+Thus
+\begin{align}
+    x\equiv a\pmod m
+    \quad\text{and}\quad
+    x\equiv b\pmod n
+\end{align}
+
+
+
+\end{document}
